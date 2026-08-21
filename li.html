@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Map</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: white;
+        }
+
+        .d {
+            background-color: aquamarine;
+            box-shadow: 4px 4px 5px gray;
+        }
+
+        .map {
+            width: 900px;
+            height: 650px;
+            margin: 50px auto;
+            position: relative;
+            background-color: white;
+            border: 5px solid black;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        button {
+            position: absolute;
+        }
+
+        .pp {
+            left: 40px;
+            top: 40px;
+            width: 90px;
+            height: 70px;
+        }
+
+        .ppp {
+            left: 130px;
+            top: 40px;
+            width: 90px;
+            height: 70px;
+        }
+
+        .pppp {
+            left: 220px;
+            top: 40px;
+            width: 90px;
+            height: 70px;
+        }
+
+        .ppppp {
+            left: 310px;
+            top: 40px;
+            width: 90px;
+            height: 70px;
+        }
+
+        .ward205 {
+            left: 400px;
+            top: 40px;
+            width: 90px;
+            height: 70px;
+        }
+
+        .ward206 {
+            left: 490px;
+            top: 40px;
+            width: 90px;
+            height: 70px;
+        }
+
+        .v {
+            left: 580px;
+            top: 40px;
+            width: 90px;
+            height: 100px;
+            background-color: greenyellow;
+        }
+
+        .vv {
+            left: 670px;
+            top: 40px;
+            width: 90px;
+            height: 100px;
+            background-color: greenyellow;
+        }
+
+        .vvv {
+            left: 50px;
+            top: 200px;
+            width: 100px;
+            height: 100px;
+            background-color: greenyellow;
+        }
+
+        .vvvv {
+            left: 150px;
+            top: 200px;
+            width: 100px;
+            height: 100px;
+            background-color: greenyellow;
+        }
+
+        .vvvvv {
+            left: 300px;
+            top: 200px;
+            width: 80px;
+            height: 100px;
+            background-color: brown;
+        }
+
+        .vvvvvv {
+            left: 430px;
+            top: 200px;
+            width: 100px;
+            height: 100px;
+            background-color: red;
+        }
+
+        .t {
+            left: 650px;
+            top: 200px;
+            width: 70px;
+            height: 30px;
+        }
+
+        .tt {
+            left: 720px;
+            top: 200px;
+            width: 70px;
+            height: 30px;
+        }
+
+        .ttt {
+            left: 790px;
+            top: 200px;
+            width: 70px;
+            height: 30px;
+        }
+
+        .i {
+            position: absolute;
+            left: 700px;
+            top: 240px;
+        }
+
+        .o {
+            left: 650px;
+            top: 280px;
+            width: 70px;
+            height: 30px;
+        }
+
+        .oo {
+            left: 720px;
+            top: 280px;
+            width: 70px;
+            height: 30px;
+        }
+
+        .ooo {
+            left: 790px;
+            top: 280px;
+            width: 70px;
+            height: 30px;
+        }
+
+        .oooo {
+            left: 30px;
+            top: 500px;
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+        }
+
+        .ooooo {
+            left: 130px;
+            top: 500px;
+            width: 110px;
+            height: 100px;
+            background-color: greenyellow;
+        }
+
+        .k {
+            left: 240px;
+            top: 500px;
+            width: 90px;
+            height: 100px;
+            background-color: red;
+        }
+
+        .kk {
+            left: 330px;
+            top: 500px;
+            width: 110px;
+            height: 100px;
+            background-color: greenyellow;
+        }
+
+        .kkk {
+            width: 90px;
+            height: 100px;
+            background-color: red;
+        }
+
+        .doctor3 {
+            left: 440px;
+            top: 500px;
+        }
+
+        .doctor4 {
+            left: 530px;
+            top: 500px;
+        }
+
+        .doctor5 {
+            left: 620px;
+            top: 500px;
+        }
+
+        /* RED LOCATION */
+
+        .j {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            margin: 0;
+            padding: 0;
+            border: none;
+            background-color: transparent;
+            font-size: 25px;
+            z-index: 100;
+        }
+
+        /* MOVING PERSON */
+
+        .jj {
+            position: absolute;
+            left: 10px;
+            top: 150px;
+            width: 30px;
+            height: 30px;
+            margin: 0;
+            padding: 0;
+            border: none;
+            background-color: transparent;
+            font-size: 25px;
+            z-index: 100;
+        }
+
+        .h {
+            margin-left: 50px;
+        }
+
+        .hh {
+            margin-left: 50px;
+        }
+
+        /* ROUTE */
+
+        .line {
+            position: absolute;
+            height: 4px;
+            background-color: red;
+            transform-origin: left center;
+            z-index: 50;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <p class="h">Enter Your Destination</p>
+
+    <input class="hh" type="text" placeholder="Enter place">
+
+    <button onclick="u()">Search</button>
+
+    <button onclick="h()">Find Distance</button>
+
+    <p class="n"></p>
+
+
+    <div class="map">
+
+        <center>
+            <button class="d">FACK INDOOR MAP</button>
+        </center>
+
+
+        <!-- TOP -->
+
+        <button class="pp">
+            201<br>General Ward
+        </button>
+
+        <button class="ppp">
+            202<br>General Ward
+        </button>
+
+        <button class="pppp">
+            203<br>General Ward
+        </button>
+
+        <button class="ppppp">
+            204<br>General Ward
+        </button>
+
+        <button class="ward205">
+            205<br>General Ward
+        </button>
+
+        <button class="ward206">
+            206<br>General Ward
+        </button>
+
+        <button class="v">
+            Nursing<br>Station
+        </button>
+
+        <button class="vv">
+            ICU<br>206
+        </button>
+
+
+        <!-- MIDDLE -->
+
+        <button class="vvv">
+            Elevator
+        </button>
+
+        <button class="vvvv">
+            Pharmacy
+        </button>
+
+        <button class="vvvvv">
+            Stairs
+        </button>
+
+        <button class="vvvvvv">
+            Doctor<br>Room 1
+        </button>
+
+
+        <!-- WAITING AREA -->
+
+        <button class="t"></button>
+        <button class="tt"></button>
+        <button class="ttt"></button>
+
+        <p class="i">Waiting Area</p>
+
+        <button class="o"></button>
+        <button class="oo"></button>
+        <button class="ooo"></button>
+
+
+        <!-- BOTTOM -->
+
+        <button class="oooo">
+            Registration
+        </button>
+
+        <button class="ooooo">
+            Consultation<br>Room 1
+        </button>
+
+        <button class="k">
+            Doctor<br>Room 2
+        </button>
+
+        <button class="kk">
+            Consultation<br>Room 2
+        </button>
+
+        <button class="kkk doctor3">
+            Doctor<br>Room 3
+        </button>
+
+        <button class="kkk doctor4">
+            Doctor<br>Room 4
+        </button>
+
+        <button class="kkk doctor5">
+            Doctor<br>Room 5
+        </button>
+
+
+        <!-- MARKERS -->
+
+        <button class="j">🔴</button>
+
+        <button class="jj">🤷‍♂️</button>
+
+    </div>
+
+
+    <p class="kj">Total Distance = </p>
+
+    <p class="lg">Total Time = </p>
+
+
+    <script>
+
+
+       
+
+        function u() {
+
+            let search =
+                document.querySelector(".hh").value
+                .trim()
+                .toLowerCase();
+
+            let buttons =
+                document.querySelectorAll(".map button");
+
+            let marker =
+                document.querySelector(".j");
+
+
+            for (let i = 0; i < buttons.length; i++) {
+
+                let text =
+                    buttons[i].innerText
+                    .trim()
+                    .toLowerCase();
+
+
+                /* FIRST 3 CHARACTERS */
+
+                if (
+                    search.length >= 3 &&
+                    text.substring(0, 3) ==
+                    search.substring(0, 3)
+                ) {
+
+                    marker.style.left =
+                        buttons[i].offsetLeft + "px";
+
+                    marker.style.top =
+                        buttons[i].offsetTop + "px";
+
+                    document.querySelector(".n").innerHTML = "";
+
+                    return;
+                }
+            }
+
+
+            document.querySelector(".n").innerHTML =
+                "No place found";
+        }
+
+
+
+
+
+        document.onkeydown = function(event) {
+
+            let r =
+                document.querySelector(".jj");
+
+
+            if (event.key == "ArrowUp") {
+
+                r.style.top =
+                    r.offsetTop - 10 + "px";
+
+                event.preventDefault();
+            }
+
+            else if (event.key == "ArrowDown") {
+
+                r.style.top =
+                    r.offsetTop + 10 + "px";
+
+                event.preventDefault();
+            }
+
+            else if (event.key == "ArrowLeft") {
+
+                r.style.left =
+                    r.offsetLeft - 10 + "px";
+
+                event.preventDefault();
+            }
+
+            else if (event.key == "ArrowRight") {
+
+                r.style.left =
+                    r.offsetLeft + 10 + "px";
+
+                event.preventDefault();
+            }
+        };
+
+
+
+        /* MAKE ROUTE LINE */
+
+        function makeLine(x1, y1, x2, y2) {
+
+            let line =document.createElement("div");
+
+            line.className = "line";
+
+            document.querySelector(".map")
+                .appendChild(line);
+
+
+            let x =
+                x2 - x1;
+
+            let y =
+                y2 - y1;
+
+
+            let distance =
+                Math.sqrt(x * x + y * y);
+
+
+            let angle =
+                Math.atan2(y, x)
+                * 180 / Math.PI;
+
+
+            line.style.left =
+                x1 + "px";
+
+            line.style.top =
+                y1 + "px";
+
+            line.style.width =
+                distance + "px";
+
+            line.style.transform =
+                "rotate(" + angle + "deg)";
+        }
+
+
+
+        /* FIND DISTANCE */
+
+        function h() {
+
+            let u =
+                document.querySelector(".j");
+
+            let v =
+                document.querySelector(".jj");
+
+
+            /* REMOVE OLD LINES */
+                     
+            document
+                .querySelectorAll(".line")
+                .forEach(function(line) {
+
+                    line.remove();
+
+                });
+
+
+            let x1 =
+                u.offsetLeft + 15;
+
+            let y1 =
+                u.offsetTop + 15;
+
+
+            let x2 =
+                v.offsetLeft + 15;
+
+            let y2 =
+                v.offsetTop + 15;
+
+
+            let x =
+                x2 - x1;
+
+            let y =
+                y2 - y1;
+
+
+            let distance =
+                Math.sqrt(x * x + y * y)
+                .toFixed(2);
+
+
+            let time =
+                (distance * 0.5)
+                .toFixed(2);
+
+
+            /*
+                WHITE SPACE ROUTE
+            */
+
+            let corridorY = 350;
+
+
+            /* FIRST: GO DOWN */
+
+            makeLine(
+                x1,
+                y1,
+                x1,
+                corridorY
+            );
+           
+            makeLine(
+                x1,
+                corridorY,
+                x2,
+                corridorY
+            );
+
+
+            /* THIRD: GO UP/DOWN */
+
+            makeLine(
+                x2,
+                corridorY,
+                x2,
+                y2
+            );
+
+
+
+
+            document.querySelector(".kj")
+                .innerHTML =
+                "Total Distance = " +
+                distance;
+
+
+            document.querySelector(".lg")
+                .innerHTML =
+                "Total Time = " +
+                time;
+        }
+
+    </script>
+
+</body>
+
+</html>
